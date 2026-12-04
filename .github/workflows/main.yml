@@ -17,7 +17,10 @@ jobs:
       - run: yes | sdkmanager --licenses || true
       - name: Unzip and build
         run: |
-          unzip -o -q TikTokCommentHelper-fixed.zip -d proj
+          ls -la
+          ZIP="$(ls -t *.zip | head -1)"
+          echo "Using $ZIP"
+          unzip -o -q "$ZIP" -d proj
           cd "$(dirname "$(find proj -name settings.gradle.kts | head -1)")"
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
